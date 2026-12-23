@@ -18,4 +18,3 @@
      MULTINV = Y
      RETURN
 	    END
-
