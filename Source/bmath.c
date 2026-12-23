@@ -62,6 +62,7 @@ double MultInvl(long double x)
     return adjust(g);
     // return (double)g;
   }
+  n = 0.0;
   r = 0.0;
   a = 0.0;
   b = 0.0;
@@ -73,6 +74,7 @@ double MultInvl(long double x)
       break;
     }
     t = g * x;
+    r = n;
     n = adjust(t);
     if (n == r) {
       break;
