@@ -1,3 +1,7 @@
+* Copyright (c) 2026 James Cook
+* This code was fun for me to write.  I learned the Fortran language in one day, and transcribed this function over night.
+* Cheers!
+* PS. They want me to make no money off of my code.
 * Fortran F90 multinv() using Newton's method.
 
      FUNCTION MULTINV ( X )
