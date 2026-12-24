@@ -1,4 +1,3 @@
-* Copyright (c) 2026 James Cook
 * Fortran F90 multinv() using Newton's method.
 
      FUNCTION MULTINV ( X )
