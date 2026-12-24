@@ -15,8 +15,8 @@ contains
     roundDown = (trueOrFalse .NE. 0) 
   end subroutine SetRoundDown
   subroutine init_jcmath()
-    call SetRoundUp(1)
-    call SetRoundDown(1)
+    roundUp = .true
+    roundDown = .true
   end subroutine init_jcmath
   subroutine absl(x, y)
     real(c_long_double), intent(in) :: x
