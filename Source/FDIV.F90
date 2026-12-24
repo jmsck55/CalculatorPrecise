@@ -5,7 +5,7 @@
      INTEGER C, R
      ONE = 1D0
 	    Y = ONE / X
-     C = 1000
+     C = 10000
      R = 1
      DO WHILE ( C .GT. R )
        T = Y * X
