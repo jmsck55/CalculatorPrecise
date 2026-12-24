@@ -118,6 +118,28 @@ contains
     b = real(INT(b), kind = c_double)
     call div(b, prec, r)
   end subroutine round
+  subroutine nthroot(x, n, r)
+    real(c_double), intent(in) :: x
+    integer(c_int), intent(in) :: n
+    real(c_double), intent(out) :: r
+    real(c_double) :: q, a, g
+    call multinvl(real(n, kind = c_ldbl), a, 0.0d0)
+    g = x ** a
+    call div(x, g ** real(n-1, kind = c_double), q)
+    a = real(n-1, kind = c_double) * g + q
+    call div(a, real(n, kind = c_double), r)
+  end subroutine nthroot
+  subroutine sqrt(x, r)
+    real(c_double), intent(in) :: x
+    real(c_double), intent(out) :: r
+    call nthroot(x, 2, r)
+  end subroutine sqrt
+  subroutine cbrt(x, r)
+    real(c_double), intent(in) :: x
+    real(c_double), intent(out) :: r
+    call nthroot(x, 3, r)
+  end subroutine cbrt
+
   subroutine array_sum(arr, n, sum)
     integer, intent(in) :: n
     real(c_double), intent(in) :: arr(*)
