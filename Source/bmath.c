@@ -50,7 +50,7 @@ double MultInvl(long double x)
 {
 // performs 1/x
   long double t, g;
-  double n, r, arr[8] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+  double n, r, arr[16] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
   int a;
   g = 1.0L / x;
   if ((double)x == 0.0)
@@ -65,11 +65,11 @@ double MultInvl(long double x)
     {
       break;
     }
-    a = i % 8;
+    a = i % 16;
     arr[a] = r;
     g *= ( 2.0L - t );
     r = adjust(g);
-    for (int j = 0; j < 8; i++)
+    for (int j = 0; j < 16; i++)
     {
       if (r == arr[j])
       {
