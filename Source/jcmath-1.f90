@@ -6,6 +6,18 @@ module jcmath1
   integer, parameter :: mi_len = 16
   integer, parameter :: mi_max = 1000000000
 contains
+  subroutine SetRoundUp(trueOrFalse)
+    integer(c_int), intent(in) :: trueOrFalse
+    roundUp = (trueOrFalse .NE. 0)
+  end subroutine SetRoundUp
+  subroutine SetRoundDown(trueOrFalse)
+    integer(c_int), intent(in) :: trueOrFalse
+    roundDown = (trueOrFalse .NE. 0) 
+  end subroutine SetRoundDown
+  subroutine init_jcmath()
+    call SetRoundUp(1)
+    call SetRoundDown(1)
+  end subroutine init_jcmath
   subroutine absl(x, y)
     real(c_long_double), intent(in) :: x
     real(c_long_double), intent(out) :: y
