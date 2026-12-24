@@ -101,6 +101,23 @@ contains
     d = real(y, kind = c_ldbl) * n
     call adjustl(d, y)
   end subroutine divl
+  subroutine div(n, d, r)
+    real(c_double), intent(in) :: n, d
+    real(c_double), intent(out) :: r
+    real(c_ldbl) :: a, b
+    a = real(n, kind = c_ldbl)
+    b = real(d, kind = c_ldbl)
+    call divl(a, b, r)
+  end subroutine div
+  subroutine round(a, prec, r)
+    real(c_double), intent(in) :: a, prec ! prec = 1d0
+    real(c_double), intent(out) :: r
+    real(c_double) :: b
+    b = prec * a
+    b = b + 0.5
+    b = real(INT(b), kind = c_double)
+    call div(b, prec, r)
+  end subroutine round
   subroutine array_sum(arr, n, sum)
     integer, intent(in) :: n
     real(c_double), intent(in) :: arr(*)
