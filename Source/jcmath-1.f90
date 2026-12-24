@@ -2,7 +2,9 @@
 module jcmath1
   implicit none
   use iso_c_binding, only: c_int, c_double, c_long_double
-  logical :: roundDown, roundUp
+  logical :: roundDown, roundUp ! have to be set before other functions are called.
+  integer, parameter :: mi_len = 16
+  integer, parameter :: mi_max = 1000000
 contains
   subroutine absl(x, y)
     real(c_long_double), intent(in) :: x
@@ -33,7 +35,7 @@ contains
     real(c_long_double), intent(in) :: x, g
     real(c_double), intent(out) :: y
     integer, intent(in) :: n, a
-    real(c_long_double) :: arr(16), one
+    real(c_long_double) :: arr(mi_len), one
     if (g .EQ. 0.0_c_long_double) then
       if (x .EQ. 0.0_c_long_double) then
         y = nan(8.0)_c_double
@@ -41,8 +43,8 @@ contains
       end if
       g = 1.0_c_long_double / x
     end if
-    if (n .EQ. 0) n = 1000000 
-    do p = 1, 16
+    if (n .EQ. 0) n = mi_max
+    do p = 1, mi_len
       arr(p) = 0.0_c_long_double
     end do
     do i = 1, n
@@ -52,11 +54,11 @@ contains
         call adjustl(g, y)
         return
       end if
-      a = mod(i, len)
-      if (a .EQ. 0) a = 16
+      a = mod(i, mi_len)
+      if (a .EQ. 0) a = mi_len
       arr(a) = g
       g = g * (2.0_c_long_double - one)
-      do j = 1, 16
+      do j = 1, mi_len
         if (g .EQ. arr(j)) then
           ! y = dble(g)_c_double
           call adjustl(g, y)
