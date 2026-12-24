@@ -4,7 +4,7 @@ module jcmath1
   use iso_c_binding, only: c_int, c_double, c_long_double
   logical :: roundDown, roundUp ! have to be set before other functions are called.
   integer, parameter :: mi_len = 16
-  integer, parameter :: mi_max = 1000000
+  integer, parameter :: mi_max = 1000000000
 contains
   subroutine absl(x, y)
     real(c_long_double), intent(in) :: x
