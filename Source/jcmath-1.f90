@@ -22,26 +22,26 @@ contains
       g = 1.0_c_double / x
     end if
     if (n .EQ. 0) n = 10000
-    if (len .EQ. 0) len = 8
+    if (len .EQ. 0) len = 16
     do p = 1, len
       arr(p) = 0.0_c_double
     end do
     do i = 1, n
       one = g * x
-      g = g * (2.0_c_double - one)
       if (one .EQ. 1.0_c_double) then
         y = g
         return
       end if
+      a = mod(i, len)
+      if (a .EQ. 0) a = len
+      arr(a) = g
+      g = g * (2.0_c_double - one)
       do j = 1, len
         if (g .EQ. arr(j)) then
           y = g
           return
         end if
       end do
-      a = mod(i, len)
-      if (a .EQ. 0) a = len
-      arr(a) = g
     end do
     y = g
   end subroutine multinv
