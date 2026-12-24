@@ -50,51 +50,34 @@ double MultInvl(long double x)
 {
 // performs 1/x
   long double t, g;
-  double n, r, a, b, c;
+  double n, r, arr[8] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+  int a;
   g = 1.0L / x;
   if ((double)x == 0.0)
   {
     return (double)g; // infinity
   }
-  t = g * x;
-  if (t == 1.0L)
+  r = adjust(g);
+  for (int i = 0; i < BMATH_ITERS; i++)
   {
-    return adjust(g);
-    // return (double)g;
-  }
-  n = 0.0;
-  r = 0.0;
-  a = 0.0;
-  b = 0.0;
-  c = 0.0;
-  for (int i = 1; i <= BMATH_ITERS; i++)
-  {
-    g *= ( 2.0L - t );
-    if (r == 1.0) {
-      break;
-    }
     t = g * x;
-    r = n;
-    n = adjust(t);
-    if (n == r) {
+    if (t == 1.0L)
+    {
       break;
     }
-    if (i > 10) {
-      if (n == a) {
-        break;
+    a = i % 8;
+    arr[a] = r;
+    g *= ( 2.0L - t );
+    r = adjust(g);
+    for (int j = 0; j < 8; i++)
+    {
+      if (r == arr[j])
+      {
+        return r;
       }
-      if (n == b) {
-        break;
-      }
-      if (n == c) {
-        break;
-      }
-      c = b;
-      b = a;
-      a = r;
     }
   }
-  return adjust(g);
+  return r;
 }
 
 double Divl(long double n, long double d)
