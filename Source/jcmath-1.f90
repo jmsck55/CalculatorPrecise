@@ -1,7 +1,8 @@
 !jcmath-1.f90
 module jcmath1
   implicit none
-  use iso_c_binding, only: c_int, c_double
+  use iso_c_binding, only: c_int, c_double, c_long_double
+  logical :: roundDown, roundUp
 contains
   subroutine absl(x, y)
     real(c_long_double), intent(in) :: x
@@ -9,7 +10,25 @@ contains
     y = x
     if (y .LT. 0.0_c_long_double) y = -y
   end subroutine absl
-
+  subroutine adjustl(g, y)
+    real(c_long_double), intent(in) :: g
+    real(c_double), intent(out) :: y
+    real(c_long_double) :: c
+    y = dble(g)_c_double
+    c = real(y, kind=c_long_double)
+    if (c .EQ. g) then
+      return
+    end if
+    if (roundDown .or. (c > g)) then
+      g = g * 2
+      g = g - c
+      y = dble(g)_c_double
+    else if (roundUp .or. (c < g)) then
+      c = c * 2
+      c = c - g
+      y = dble(c)_c_double
+    end if
+  end subroutine adjustl
   subroutine multinvl(x, y, g, n, len)
     real(c_long_double), intent(in) :: x, g
     real(c_double), intent(out) :: y
@@ -30,7 +49,8 @@ contains
     do i = 1, n
       one = g * x
       if (one .EQ. 1.0_c_long_double) then
-        y = g
+        ! y = dble(g)_c_double
+        call adjustl(g, y)
         return
       end if
       a = mod(i, len)
@@ -39,12 +59,14 @@ contains
       g = g * (2.0_c_long_double - one)
       do j = 1, len
         if (g .EQ. arr(j)) then
-          y = dble(g)_c_double
+          ! y = dble(g)_c_double
+          call adjustl(g, y)
           return
         end if
       end do
     end do
-    y = dble(g)_c_double
+    ! y = dble(g)_c_double
+    call adjustl(g, y)
   end subroutine multinvl
   subroutine array_sum(arr, n, sum)
     integer, intent(in) :: n
