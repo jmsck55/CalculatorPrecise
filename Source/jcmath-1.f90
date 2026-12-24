@@ -45,7 +45,7 @@ contains
   end subroutine adjustl
   subroutine multinvl(x, y, r)
     real(c_long_double), intent(in) :: x
-    real(c_double), intent(in) :: r
+    real(c_double), intent(in) :: r  ! only use r to test the output of the function (that had previously used zero as its r value), otherwise set it to zero (0.0)
     real(c_double), intent(out) :: y
     integer :: a
     real(c_long_double) :: arr(mi_len), g, one
