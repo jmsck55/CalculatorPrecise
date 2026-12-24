@@ -31,23 +31,16 @@ contains
       y = dble(c)_c_double
     end if
   end subroutine adjustl
-  subroutine multinvl(x, y, g, n)
-    real(c_long_double), intent(in) :: x, g
+  subroutine multinvl(x, y)
+    real(c_long_double), intent(in) :: x
     real(c_double), intent(out) :: y
-    integer, intent(in) :: n, a
-    real(c_long_double) :: arr(mi_len), one
-    if (g .EQ. 0.0_c_long_double) then
-      if (x .EQ. 0.0_c_long_double) then
-        y = nan(8.0)_c_double
-        return
-      end if
-      g = 1.0_c_long_double / x
-    end if
-    if (n .EQ. 0) n = mi_max
+    integer :: a
+    real(c_long_double) :: arr(mi_len), g, one
+    g = 1.0_c_long_double / x
     do p = 1, mi_len
       arr(p) = 0.0_c_long_double
     end do
-    do i = 1, n
+    do i = 1, mi_max
       one = g * x
       if (one .EQ. 1.0_c_long_double) then
         ! y = dble(g)_c_double
