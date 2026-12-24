@@ -31,12 +31,17 @@ contains
       y = dble(c)_c_double
     end if
   end subroutine adjustl
-  subroutine multinvl(x, y)
+  subroutine multinvl(x, y, r)
     real(c_long_double), intent(in) :: x
+    real(c_double), intent(in) :: r
     real(c_double), intent(out) :: y
     integer :: a
     real(c_long_double) :: arr(mi_len), g, one
-    g = 1.0_c_long_double / x
+    if (r .EQ. 0.0_c_double) then
+      g = 1.0_c_long_double / x
+    else
+      g = real(r)_c_long_double
+    end if
     do p = 1, mi_len
       arr(p) = 0.0_c_long_double
     end do
