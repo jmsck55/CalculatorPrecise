@@ -49,8 +49,7 @@ double adjust(long double g)
 double MultInvl(long double x)
 {
 // performs 1/x
-  long double t, g;
-  double r, arr[13] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+  long double t, g, arr[13] = {0.0L, 0.0L, 0.0L, 0.0L, 0.0L, 0.0L, 0.0L, 0.0L, 0.0L, 0.0L, 0.0L, 0.0L, 0.0L};
   int a;
   g = 1.0L / x;
   if ((double)x == 0.0)
@@ -64,17 +63,16 @@ double MultInvl(long double x)
     {
       break;
     }
+    a = i % 13;
+    arr[a] = g;
     g *= ( 2.0L - t );
-    r = adjust(g);
     for (int j = 0; j < 13; i++)
     {
-      if (r == arr[j])
+      if (g == arr[j])
       {
-        return r;
+        return adjust(g);
       }
     }
-    a = i % 13;
-    arr[a] = r;
   }
   return adjust(g);
 }
