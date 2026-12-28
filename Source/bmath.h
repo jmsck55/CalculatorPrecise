@@ -145,4 +145,6 @@ double RadiansToDegrees(double r);
 
 double DegreesToRadians(double d);
 
+void init_lib();
+
 // end of file.
