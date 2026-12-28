@@ -31,7 +31,7 @@ double adjust(long double g)
     (((adjustMethod == 3) or (adjustMethod == 0)) and (c > g))
     ) // round down. // if (fasbl(c) > fasbl(g)) // round to zero.
   {
-    g *= 2; // g <<= 1;
+    g *= 4; // g <<= 2;
     g -= c;
     b = (double)g;
   }
@@ -39,7 +39,7 @@ double adjust(long double g)
     (((adjustMethod == 4) or (adjustMethod == 0)) and (c < g))
     ) // round up.
   {
-    c *= 2; // c <<= 1;
+    c *= 4; // c <<= 2;
     c -= g;
     b = (double)c;
   }
