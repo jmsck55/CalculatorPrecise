@@ -753,3 +753,12 @@ double DegreesToRadians(double d)
     return r;
 }
 
+void init_lib()
+{
+  if (sizeof(long double) == sizeof(double))
+  {
+    #error "Try using another compiler, size of long double needs to be greater than double for this library to function properly."
+  }
+  init_log();
+  init_trig();
+}
