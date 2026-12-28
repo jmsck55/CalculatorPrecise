@@ -32,7 +32,7 @@ double adjust(long double g)
     ) // round down. // if (fasbl(c) > fasbl(g)) // round to zero.
   {
     g *= 4; // g <<= 2;
-    g -= c;
+    g -= 3 * c;
     b = (double)g;
   }
   else if (
@@ -40,7 +40,7 @@ double adjust(long double g)
     ) // round up.
   {
     c *= 4; // c <<= 2;
-    c -= g;
+    c -= 3 * g;
     b = (double)c;
   }
   return b;
