@@ -112,7 +112,7 @@ double NthRoot(double x, unsigned int n)
   double quotient, average;
   long double guess;
   guess = powl((long double)x, (long double)MultInvl((long double)n));
-  quotient = Divl((long double)x, powerl(guess, (long double)(n-1)));
+  quotient = Divl((long double)x, powl(guess, (long double)(n-1)));
   average = Divl((long double)(n-1) * guess + (long double)quotient, (long double)n);
   return average;
 }
