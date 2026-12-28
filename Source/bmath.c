@@ -109,10 +109,11 @@ double Round(double a, double precision = 1)
 
 double NthRoot(double x, unsigned int n)
 {
-  double quotient, average, guess;
-  guess = powerl((long double)x, (long double)MultInvl((long double)n));
-  quotient = Divl((long double)x, powerl((long double)guess, (long double)(n-1)));
-  average = Divl((long double)(n-1) * (long double)guess + (long double)quotient, (long double)n);
+  double quotient, average;
+  long double guess;
+  guess = powl((long double)x, (long double)MultInvl((long double)n));
+  quotient = Divl((long double)x, powerl(guess, (long double)(n-1)));
+  average = Divl((long double)(n-1) * guess + (long double)quotient, (long double)n);
   return average;
 }
 
@@ -224,7 +225,7 @@ double Log(double a)
       {
         f = 1.0;
       }
-      a = Divl((long double)a, (long double)power(ACONST_E, f));
+      a = Divl((long double)a, (long double)pow(ACONST_E, f));
     }
     else
     {
